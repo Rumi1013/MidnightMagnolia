@@ -1,0 +1,16 @@
+.portfolio section[id] { scroll-margin-top: 6rem; }
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 7vw, 6rem); align-items: center; }
+.image { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
+.cards, .credentials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.card { background: rgba(255,255,255,.3); border: 1px solid rgba(45,30,47,.22); border-radius: var(--radius-lg); padding: clamp(1.1rem, 3vw, 2rem); }
+.card p, .card h3, .narrow p { margin-bottom: 1rem; }
+.card summary { cursor: pointer; margin-bottom: .75rem; font-weight: 600; }
+.card ol { padding-inline-start: 1.5rem; }
+.narrow p { max-width: 65ch; }
+.credentials { padding: 0; list-style: none; margin: 1.5rem 0; }
+.credentials li { display: flex; align-items: flex-start; gap: 1rem; border-bottom: 1px solid rgba(255,255,255,.2); padding: 1rem 0; }
+.credentials h3 { font-size: 1.13rem; }
+.credentials p { margin-block: .35rem; }
+@media (max-width: 760px) {
+  .hero, .cards, .credentials { grid-template-columns: 1fr; }
+}

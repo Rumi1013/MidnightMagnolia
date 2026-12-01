@@ -131,6 +131,7 @@ export default function Home() {
               <p className="home-body">Our dream is a Southern Gothic mobile bookshop and curiosity boutique, traveling to markets, literary events, and community spaces. We’re beginning with a small collection and portable gatherings, learning as we grow.</p>
               <p className="home-philosophy">Create to remember, remember to create.</p>
               <Link href="/about" className="home-story-link">Meet Latisha</Link>
+              <p><Link href="/portfolio" className="home-story-link">Explore Latisha’s portfolio</Link></p>
             </div>
             <Image src={HOME_CTA_ART.src} alt="Magnolia illustration from the Midnight Magnolia archive" width={640} height={640} sizes="(max-width: 850px) 100vw, 35vw" className="home-road-art" />
           </div>

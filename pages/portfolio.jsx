@@ -1,255 +1,135 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import Layout from '../components/Layout';
-import PageIllustration from '../components/PageIllustration';
-import { PAGE_ILLUSTRATIONS } from '../lib/brandAssets';
-import { URLS, CASE_STUDIES, SKILLS, FEATURED_PORTFOLIO_CARDS } from '../lib/constants';
+import styles from '../styles/Portfolio.module.css';
 
-const RESUME_TRACK_META = [
-  {
-    id: 'A',
-    title: 'Track A — Flagship Executive ATS (primary)',
-    desc:
-      'Working master from Career Command: information governance, knowledge systems, digital stewardship, records management, and AI enablement training — ATS-ready.',
-  },
-  {
-    id: 'B',
-    title: 'Track B — Executive Networking (secondary)',
-    desc:
-      'Shorter networking draft for warm intros and conversations: same IG / stewardship story, lighter packet than Track A.',
-  },
+const credentials = [
+  ['Red Hat System Administration I', 'Red Hat Academy · RH124 · 40 hours of course attendance · October 2025'],
+  ['Red Hat System Administration II', 'Red Hat Academy · RH134 · 40 hours of course attendance · November 2026'],
+  ['AI Fundamentals', 'Google via Coursera · October 2026'],
+  ['AI for Brainstorming and Planning', 'Google via Coursera · October 2026'],
+  ['AI for Research and Insights', 'Google via Coursera · November 2026'],
+  ['AI for Writing and Communicating', 'Google via Coursera · November 2026'],
+  ['Foundations: Data, Data, Everywhere', 'Google via Coursera · October 2025'],
+  ['Ask Questions to Make Data-Driven Decisions', 'Google via Coursera · December 2025'],
+  ['Prepare Data for Exploration', 'Google via Coursera · August 2026'],
+  ['Microenterprise Accelerator Program', 'Palmetto Goodwill · Eight-week program completion · November 2026'],
+  ['Fundamentals of Tax Preparation', 'Jackson Hewitt · 15 federal tax continuing education credits · November 2026'],
 ];
 
-export default function Portfolio({ links, resumeA, resumeB }) {
-  const featured = FEATURED_PORTFOLIO_CARDS.map((card) => {
-    const href = links[card.linkKey] || '';
-    return { ...card, href };
-  });
-
+export default function Portfolio() {
   return (
-    <Layout
-      title="Portfolio"
-      description="Latisha Vincent-Waters — digital preservation, archivist practice, and recovery-aware program leadership. Portfolio cards mirror LinkedIn Featured; resume tracks: Flagship Executive ATS (A) and Executive Networking (B)."
-    >
-      <div className="container">
-
-        <div className="page-hero">
-          <p className="page-hero__eyebrow">Portfolio</p>
-          <h1>The work speaks.</h1>
-          <div className="divider" />
-          <p className="hero__subtitle">
-            Fifteen-plus years across knowledge systems, digital governance, records management, and AI enablement in
-            nonprofit, education, and public service. Direction today: information stewardship and archival practice —
-            with recovery-oriented pacing in how work is scoped and carried.
-          </p>
-          <div style={{ display: 'flex', gap: 'var(--space-md)', flexWrap: 'wrap', marginTop: 'var(--space-lg)' }}>
-            <a href={URLS.linkedin} className="btn btn--primary" target="_blank" rel="noopener">LinkedIn Profile</a>
-            <a href={URLS.github} className="btn btn--outline" target="_blank" rel="noopener">GitHub · rumi1013</a>
-            <a href={URLS.email} className="btn btn--ghost">Email Latisha</a>
-          </div>
-        </div>
-
-        <PageIllustration illustration={PAGE_ILLUSTRATIONS.portfolio} />
-
-        <section className="section">
-          <h2>Featured work.</h2>
-          <div className="divider" />
-          <p className="muted" style={{ marginBottom: 'var(--space-lg)', maxWidth: '62ch' }}>
-            Same four blocks as LinkedIn Featured: proof of lineage archive, statewide documentation IA, COVID-era
-            digitization and taxonomy, and Midnight Magnolia as a live knowledge system.
-          </p>
-          <div className="grid-2" style={{ gap: 'var(--space-lg)' }}>
-            {featured.map((card) => (
-              <div className="card" key={card.id} style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-                <h3 style={{ fontSize: '1.1rem', marginBottom: 'var(--space-md)', lineHeight: 1.35 }}>{card.title}</h3>
-                <p style={{ fontSize: '0.9rem', marginBottom: 'var(--space-md)', flex: 1 }}>{card.summary}</p>
-                <p className="muted" style={{ fontSize: '0.78rem', marginBottom: 'var(--space-md)', lineHeight: 1.5 }}>
-                  {card.skills}
-                </p>
-                {card.href ? (
-                  <a href={card.href} className="btn btn--outline" style={{ alignSelf: 'flex-start' }} target="_blank" rel="noopener noreferrer">
-                    {card.cta}
-                  </a>
-                ) : (
-                  <p className="muted" style={{ fontSize: '0.8rem', margin: 0 }}>
-                    {card.linkKey === 'statewide' && (
-                      <>Set <code style={{ fontSize: '0.75rem' }}>NEXT_PUBLIC_PORTFOLIO_FEATURED_STATEWIDE_URL</code> in <code style={{ fontSize: '0.75rem' }}>.env.local</code> when the hosted case study is ready.</>
-                    )}
-                    {card.linkKey === 'digitization' && (
-                      <>Set <code style={{ fontSize: '0.75rem' }}>NEXT_PUBLIC_PORTFOLIO_FEATURED_DIGITIZATION_URL</code> in <code style={{ fontSize: '0.75rem' }}>.env.local</code> when the hosted case study is ready.</>
-                    )}
-                  </p>
-                )}
+    <Layout title="Latisha Vincent-Waters | Professional Portfolio" description="Selected work in executive operations, information governance, and creative practice.">
+      <div className={styles.portfolio}>
+        <section className="hero" aria-labelledby="portfolio-title">
+          <div className={`container ${styles.hero}`}>
+            <div>
+              <p className="hero__eyebrow">Founder &amp; professional portfolio</p>
+              <h1 id="portfolio-title" className="hero__title">Latisha Vincent-Waters</h1>
+              <p className="hero__subtitle">I organize complex work across teams, document what I learn, and build systems the next person can use. That connects my work in executive operations and information governance with the creative experiences I design through Midnight Magnolia.</p>
+              <div className="hero__actions">
+                <a className="btn btn--primary" href="#work">Explore my work</a>
+                <a className="btn btn--outline" href="#experience">View experience</a>
               </div>
-            ))}
+            </div>
+            <Image className={styles.image} src="/portfolio/study-desk.webp" alt="An open notebook on a lamp-lit study desk" width={720} height={480} sizes="(max-width: 760px) 92vw, 44vw" priority />
           </div>
         </section>
 
-        <section className="section">
-          <h2>Impact at a glance.</h2>
-          <div className="divider" />
-          <div className="stat-grid">
-            {CASE_STUDIES.map(c => (
-              <div className="stat-block" key={c.id}>
-                <span className="stat-number">{c.metric}</span>
-                <span className="stat-label">{c.label}</span>
-              </div>
-            ))}
+        <section className="section section--linen" id="work" aria-labelledby="work-title">
+          <div className="container">
+            <h2 id="work-title">Selected work</h2>
+            <div className="divider" />
+            <div className={styles.cards}>
+              <article className={styles.card}>
+                <h3>Statewide referral documentation</h3>
+                <p>As a Justice Fellow, I developed a structured referral and documentation platform and organized guidance into consistent categories.</p>
+                <Link href="/portfolio/statewide-documentation">Read the case study</Link>
+              </article>
+              <article className={styles.card}>
+                <h3>Organizational records digitization</h3>
+                <p>A case study about organizing institutional records and defining a consistent approach to classification and retrieval.</p>
+                <Link href="/portfolio/records-digitization">Read the case study</Link>
+              </article>
+              <article className={styles.card}>
+                <h3>Executive operations at Black Liberation Fund</h3>
+                <p>I coordinated work across teams, prepared reports, and developed shared onboarding and recordkeeping practices for distributed staff and volunteers.</p>
+                <Link href="/portfolio/program-onboarding">Read the onboarding case study</Link>
+              </article>
+              <article className={styles.card}>
+                <h3>Public engagement and communications</h3>
+                <p>Editorial review, event coordination, and the practices that keep information consistent across channels.</p>
+                <Link href="/portfolio/communications-governance">Read the communications case study</Link>
+              </article>
+              <article className={styles.card}>
+                <h3>Publication and digital production</h3>
+                <p>Editorial layout and print production for community education.</p>
+                <Link href="/portfolio/publication-design">Read about the production process</Link>
+              </article>
+              <article className={styles.card}>
+                <h3>Everyday Pages workshop delivery plan</h3>
+                <p>I designed a guided journaling experience and documented how to prepare and deliver it for a group.</p>
+                <details>
+                  <summary>View the operating plan excerpt</summary>
+                  <p>Excerpt from the Midnight Magnolia operating plan. This is a planned delivery workflow.</p>
+                  <ol>
+                    <li>Agree on the format, supplies, partner and travel needs. Record the scope and seat count.</li>
+                    <li>Confirm the booking before ordering materials. Count existing supplies and order the shortage.</li>
+                    <li>Deliver accessible instructions, record attendance and obtain optional media permission.</li>
+                    <li>Send follow-up, reconcile actual costs and record what to carry into the next session.</li>
+                  </ol>
+                </details>
+              </article>
+            </div>
           </div>
         </section>
 
-        <section className="section section--dark" style={{ borderRadius: 'var(--radius-lg)', padding: 'var(--space-xl)', marginBottom: 'var(--space-xl)' }}>
-          <h2>Resume tracks.</h2>
-          <div className="divider" />
-          <p className="muted" style={{ marginBottom: 'var(--space-lg)', maxWidth: '58ch' }}>
-            Two PDFs from Career Command. <strong>Track A</strong> is the Flagship Executive ATS working master.{' '}
-            <strong>Track B</strong> is the Executive Networking draft. Files live under <code>/resumes/</code> and are
-            pointed at by <code>RESUME_TRACK_A_URL</code> / <code>RESUME_TRACK_B_URL</code>.
-          </p>
-          <div className="grid-2">
-            {RESUME_TRACK_META.map((track, index) => {
-              const url = index === 0 ? resumeA : resumeB;
-              const missing = !url || url === '#';
-              return (
-                <div className="card" key={track.id} style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+        <section className="section" id="genealogy" aria-labelledby="genealogy-title">
+          <div className={`container ${styles.narrow}`}>
+            <h2 id="genealogy-title">Genealogy &amp; family archives</h2>
+            <p>I’m interested in how family stories, records, and photographs help us understand where we come from. I trace people and places across documents, record where each detail comes from, and look for questions that family interviews can help answer.</p>
+            <p>When I organize photographs, captions and dates help someone else understand what they’re looking at. That same attention to context carries into my work with organizational records.</p>
+            <Link className="btn btn--outline" href="/gallery">Explore Midnight Magnolia artwork</Link>
+          </div>
+        </section>
+
+        <section className="section section--linen" id="experience" aria-labelledby="resumes-title">
+          <div className="container">
+            <h2 id="resumes-title">Professional experience</h2>
+            <div className="divider" />
+            <div className={styles.cards}>
+              <article className={styles.card}>
+                <h3>Executive administration</h3>
+                <p>Managed executive calendars across time zones, coordinated travel and expenses, prepared confidential board materials, and supported leadership and committee meetings.</p>
+                <p>Tools include Microsoft Outlook, Excel, PowerPoint, and Google Workspace.</p>
+              </article>
+              <article className={styles.card}>
+                <h3>Operations analysis</h3>
+                <p>Standardized onboarding and recordkeeping, coordinated schedules and resources across teams, and prepared progress reports for leadership and funders.</p>
+                <p>Experience includes nonprofit programs, education operations, and current tax preparation work with Jackson Hewitt (SGB Group).</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="credentials" aria-labelledby="credentials-title">
+          <div className="container">
+            <h2 id="credentials-title">Badges &amp; certificates</h2>
+            <div className="divider" />
+            <ul className={styles.credentials}>
+              {credentials.map(([name, description]) => (
+                <li key={name}>
                   <div>
-                    <span className="tag" style={{ marginBottom: 'var(--space-md)', display: 'inline-block' }}>Track {track.id}</span>
-                    <h3 style={{ fontSize: '1.15rem', marginBottom: '0.75rem' }}>{track.title}</h3>
-                    <p className="muted" style={{ fontSize: '0.875rem' }}>{track.desc}</p>
+                    <h3>{name}</h3>
+                    <p>{description}</p>
                   </div>
-                  {missing ? (
-                    <p className="muted" style={{ fontSize: '0.8rem', marginTop: 'var(--space-lg)' }}>
-                      Set <code style={{ fontSize: '0.75rem' }}>RESUME_TRACK_{track.id}_URL</code> in <code style={{ fontSize: '0.75rem' }}>.env.local</code>.
-                    </p>
-                  ) : (
-                    <a
-                      href={url}
-                      className="btn btn--outline"
-                      style={{ marginTop: 'var(--space-lg)', alignSelf: 'flex-start' }}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      download
-                    >
-                      Download PDF
-                    </a>
-                  )}
-                </div>
-              );
-            })}
+                </li>
+              ))}
+            </ul>
+            <p>CompTIA Network+ exam preparation and cybersecurity coursework are in progress.</p>
           </div>
         </section>
-
-        <section className="section">
-          <h2>Selected work.</h2>
-          <div className="divider" />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-lg)', marginTop: 'var(--space-lg)' }}>
-            {CASE_STUDIES.map(study => (
-              <div className="card" key={study.id} style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 'var(--space-xl)', alignItems: 'start' }}>
-                <div style={{ textAlign: 'center', minWidth: '100px' }}>
-                  <span style={{ fontFamily: 'var(--font-display)', fontSize: '3rem', color: 'var(--color-amber)', display: 'block', lineHeight: 1 }}>{study.metric}</span>
-                  <span style={{ fontSize: '0.7rem', color: 'var(--color-muted)', letterSpacing: '0.05em' }}>{study.label}</span>
-                </div>
-                <div>
-                  <p style={{ marginBottom: 'var(--space-md)' }}>{study.description}</p>
-                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                    {study.tags.map(tag => <span className="tag" key={tag}>{tag}</span>)}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="section section--dusk" style={{ borderRadius: 'var(--radius-lg)', padding: 'var(--space-xl)', marginBottom: 'var(--space-xl)' }}>
-          <h2>Skills + tools.</h2>
-          <div className="divider" />
-          <div className="grid-2" style={{ marginTop: 'var(--space-lg)' }}>
-            {Object.entries(SKILLS).map(([category, items]) => (
-              <div className="card" key={category} style={{ background: 'rgba(26,28,46,0.5)' }}>
-                <h4 style={{ color: 'var(--color-burnt-rose)', marginBottom: 'var(--space-md)' }}>{category}</h4>
-                <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                  {items.map(item => (
-                    <li key={item} style={{ fontSize: '0.875rem', color: 'var(--color-muted)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <span style={{ color: 'var(--color-eyebrow-on-dark)', fontSize: '0.6rem' }} aria-hidden>◆</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="section">
-          <h2>Education + credentials.</h2>
-          <div className="divider" />
-          <div className="grid-2">
-            {[
-              {
-                institution: 'Claflin University',
-                credential:  'B.A. Mass Communications',
-                note:        'Orangeburg, SC',
-              },
-              {
-                institution: 'Trident Technical College',
-                credential:  'A.A.S. Information Technology (in progress, exp. 2026)',
-                note:        'Concurrent: Database Administrator Certification · GPA 3.58',
-              },
-              {
-                institution: 'Open Society Foundations',
-                credential:  'Soros Justice Fellow, 2022',
-                note:        'Community justice and digital equity focus',
-              },
-              {
-                institution: 'Google / Coursera',
-                credential:  'Data Analytics Certificate, 2025',
-                note:        'Workforce Development Scholarship Recipient',
-              },
-            ].map(cred => (
-              <div key={cred.institution} style={{ borderLeft: '2px solid var(--color-amber)', paddingLeft: 'var(--space-lg)', paddingTop: 'var(--space-sm)', paddingBottom: 'var(--space-sm)' }}>
-                <h4 style={{ color: 'var(--color-magnolia)', marginBottom: '0.25rem', fontSize: '1rem', letterSpacing: 0 }}>{cred.credential}</h4>
-                <p style={{ color: 'var(--color-muted)', fontSize: '0.875rem', marginBottom: '0.25rem' }}>{cred.institution}</p>
-                <p className="muted" style={{ fontSize: '0.8rem' }}>{cred.note}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="section section--dark" style={{ borderRadius: 'var(--radius-lg)', padding: 'var(--space-xl)', marginBottom: 'var(--space-2xl)', textAlign: 'center' }}>
-          <h2>Interested in working together?</h2>
-          <p className="muted" style={{ margin: 'var(--space-md) auto var(--space-lg)', maxWidth: '50ch' }}>
-            Available for remote roles that honor preservation practice, clear documentation, and humane pacing. Consulting
-            for workflow, archives-adjacent systems, and AI literacy stays open through Midnight Magnolia.
-          </p>
-          <div style={{ display: 'flex', gap: 'var(--space-md)', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/services" className="btn btn--primary">Book a Strategy Session</Link>
-            <a href={URLS.email} className="btn btn--outline">Send an Email</a>
-          </div>
-        </section>
-
       </div>
     </Layout>
   );
-}
-
-export async function getStaticProps() {
-  const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.midnight-magnolia.com').replace(/\/$/, '');
-  const resumeA = process.env.RESUME_TRACK_A_URL?.trim() || '';
-  const resumeB = process.env.RESUME_TRACK_B_URL?.trim() || '';
-  const genealogy = process.env.NEXT_PUBLIC_PORTFOLIO_FEATURED_GENEALOGY_URL?.trim() || site;
-  const statewide = process.env.NEXT_PUBLIC_PORTFOLIO_FEATURED_STATEWIDE_URL?.trim() || '';
-  const digitization = process.env.NEXT_PUBLIC_PORTFOLIO_FEATURED_DIGITIZATION_URL?.trim() || '';
-
-  return {
-    props: {
-      resumeA: resumeA || null,
-      resumeB: resumeB || null,
-      links: {
-        genealogy,
-        statewide,
-        digitization,
-        mm: site,
-      },
-    },
-    revalidate: 300,
-  };
 }
