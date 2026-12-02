@@ -30,6 +30,7 @@ export default function Portfolio() {
               <div className="hero__actions">
                 <a className="btn btn--primary" href="#work">Explore my work</a>
                 <a className="btn btn--outline" href="#experience">View experience</a>
+                <a className="btn btn--outline" href="#credentials">See credentials</a>
               </div>
             </div>
             <Image className={styles.image} src="/portfolio/study-desk.webp" alt="An open notebook on a lamp-lit study desk" width={720} height={480} sizes="(max-width: 760px) 92vw, 44vw" priority />
@@ -79,6 +80,48 @@ export default function Portfolio() {
                     <li>Send follow-up, reconcile actual costs and record what to carry into the next session.</li>
                   </ol>
                 </details>
+              </article>
+              <article className={styles.card}>
+                <h3>Java grade calculator</h3>
+                <p>I built a command-line program that models assignments and exams as separate classes. In a test with fictional data, it combined a 97.0 assignment score and a 90.0 exam score into a 95.6 (A).</p>
+                <details>
+                  <summary>See the sample calculation</summary>
+                  <p>The program weights assignments at 80% and the final exam at 20%. The exam in this example had 20 questions, with two missed.</p>
+                  <p><code>(97.0 × 0.80) + (90.0 × 0.20) = 95.6</code></p>
+                </details>
+              </article>
+              <article className={styles.card}>
+                <h3>Midnight Magnolia project tracker</h3>
+                <p>I organized launch tasks in an Excel project plan with a Gantt view. The tracker gives me one place to review the schedule and see how work is spread across the launch.</p>
+                <details>
+                  <summary>See how I use the plan</summary>
+                  <p>Set the task dates, scan the timeline for work that overlaps, then update the schedule as priorities change. The workbook contains 655 formulas. My review found no errors in the saved cell values.</p>
+                </details>
+              </article>
+              <article className={styles.card}>
+                <h3>The Shadow Work Starter Kit</h3>
+                <p>I wrote a 30-day guided journal for Midnight Magnolia. The publication pairs original illustrations with three sections that move from noticing patterns to reflecting on what to carry forward.</p>
+                <details>
+                  <summary>See the editorial structure</summary>
+                  <p>Foundation covers days 1–10, Pattern covers days 11–20, and Return covers days 21–30. Each section has a clear starting point and a defined end.</p>
+                </details>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section className="section section--linen" id="technical-work" aria-labelledby="technical-work-title">
+          <div className="container">
+            <h2 id="technical-work-title">Technical coursework</h2>
+            <div className="divider" />
+            <div className={styles.cards}>
+              <article className={styles.card}>
+                <h3>Path of Light Yoga Studio</h3>
+                <p>I worked on a five-page HTML and CSS site with shared navigation and layouts for different screen widths. In a source check, all 35 relative HTML references resolved.</p>
+              </article>
+              <article className={styles.card}>
+                <h3>Python book and author list</h3>
+                <p>I wrote a script that prompts for each book’s author and prints the completed list. A sample run returned all five title–author pairs.</p>
               </article>
             </div>
           </div>
