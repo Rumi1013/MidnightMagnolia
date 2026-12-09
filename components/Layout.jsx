@@ -17,10 +17,10 @@ function NavigationLink({ item, active = false }) {
   return <Link href={item.href} className={active ? 'active' : undefined} aria-current={active ? 'page' : undefined} onClick={closeMenu}>{item.label}</Link>;
 }
 
-export default function Layout({ children, title, description }) {
+export default function Layout({ children, title, description, fullTitle }) {
   const router = useRouter();
-  const pageTitle = title ? `${title} · Midnight Magnolia` : 'Midnight Magnolia · A Southern Gothic Digital Sanctuary';
-  const pageDesc  = description || 'A Southern Gothic sanctuary for healing, creation, and quiet growth. Digital offerings, gentle strategy, and tools for neurodivergent creators.';
+  const pageTitle = fullTitle || (title ? `${title} · Midnight Magnolia` : 'Midnight Magnolia – Creative Experiences & Keepsakes');
+  const pageDesc  = description || 'Creative gatherings, personalized keepsakes, and thoughtfully curated gifts in South Carolina’s Lowcountry.';
   const siteBase = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '');
   const pathOnly = router.asPath.split('?')[0];
   const canonicalHref = siteBase ? `${siteBase}${pathOnly === '/' ? '' : pathOnly}` : null;
@@ -95,7 +95,7 @@ export default function Layout({ children, title, description }) {
                   Midnight <span style={{ color: 'var(--color-amber)' }}>Magnolia</span>
                 </span>
               </h3>
-              <p>A Southern Gothic-inspired bookshop and curiosity boutique. Books, thoughtful gifts, keepsakes, and intimate gatherings.</p>
+              <p>Creative gatherings, personalized keepsakes, and thoughtfully curated gifts in South Carolina’s Lowcountry.</p>
               <div style={{ display: 'flex', gap: '1rem', marginTop: '1.25rem', flexWrap: 'wrap' }}>
                 <a href={URLS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 <a href={URLS.github} target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -104,7 +104,7 @@ export default function Layout({ children, title, description }) {
               </div>
             </div>
             <div className="footer__col">
-              <h4>Books &amp; Curiosities</h4>
+              <h4>Explore Midnight Magnolia</h4>
               {NAV.map(item => <NavigationLink key={item.href} item={item} />)}
               <a href={COLLECTION_SURVEY_URL} target="_blank" rel="noopener noreferrer">Shape the first collection</a>
             </div>

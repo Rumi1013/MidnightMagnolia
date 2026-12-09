@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Layout from '../components/Layout';
 import { HOME_SPOTLIGHT, HOME_CTA_ART } from '../lib/brandAssets';
-import { COLLECTION_SURVEY_URL } from '../lib/constants';
+import { COLLECTION_SURVEY_URL, URLS } from '../lib/constants';
 
 const COLLECTIONS = [
   {
@@ -34,25 +34,39 @@ const COLLECTIONS = [
 export default function Home() {
   return (
     <Layout
-      title="Books & Curiosities"
-      description="A Southern Gothic-inspired bookshop and curiosity boutique. Curated books, meaningful gifts, keepsakes, and intimate literary gatherings. First collection coming soon."
+      fullTitle="Midnight Magnolia – Creative Experiences & Keepsakes"
+      description="A Lowcountry creative studio for guided journaling, small gatherings, personalized keepsakes, and thoughtfully curated gifts. Meet Everyday Pages, our first planned workshop."
     >
       <div className="books-home">
         <section className="hero" aria-labelledby="home-title">
           <div className="container">
             <h1 id="home-title" className="hero__title">
-              Midnight Magnolia <em>Books &amp; Curiosities</em>
+              Midnight Magnolia <em>– Creative Experiences &amp; Keepsakes</em>
             </h1>
             <p className="hero__subtitle">
-              A Southern Gothic-inspired bookshop, curiosity boutique, and keepsake studio in South Carolina’s Lowcountry. Discover books, thoughtful gifts, and personal stories worth keeping. Our first collection is in development.
+              Small creative gatherings, personalized keepsakes, and thoughtfully curated gifts from South Carolina’s Lowcountry. Make something with your hands and take home a story worth keeping.
             </p>
             <div className="hero__actions">
-              <a href={COLLECTION_SURVEY_URL} className="btn btn--primary" target="_blank" rel="noopener noreferrer">
-                Help Shape Our First Collection
-              </a>
-              <a href="#collections" className="btn btn--outline">Explore the collections</a>
+              <a href="#everyday-pages" className="btn btn--primary">Meet Everyday Pages</a>
+              <Link href="/shop" className="btn btn--outline">Explore the Shop</Link>
             </div>
-            <p className="home-launch-note">Product selection, prices, dates, and availability will be confirmed before orders open.</p>
+            <p className="home-launch-note">Our first guided journaling workshop is in development. Dates and reservations aren’t open yet.</p>
+          </div>
+        </section>
+
+        <section id="everyday-pages" className="section section--dusk" aria-labelledby="everyday-pages-title">
+          <div className="container home-offer-layout">
+            <div>
+              <h2 id="everyday-pages-title">Everyday Pages</h2>
+              <p className="home-body">Our first planned gathering is a small, guided journaling workshop. We’ll bring the journals and prompts. You bring a moment, a memory, or just the desire to make something.</p>
+              <p className="home-body">Take it at your own pace. You don’t need journaling experience, and sharing what you write is optional.</p>
+              <a href={URLS.email + '?subject=Everyday%20Pages%20interest'} className="btn btn--primary">Email for workshop updates</a>
+            </div>
+            <aside className="gathering-note">
+              <h3>What to expect</h3>
+              <p>Time to write, simple materials to make the journal your own, and a keepsake to take home. We’ll share the date, location, and ticket details once they’re confirmed.</p>
+              <Link href="/events">Explore Events &amp; Gatherings</Link>
+            </aside>
           </div>
         </section>
 
@@ -126,9 +140,9 @@ export default function Home() {
         <section id="our-story" className="section section--dark" aria-labelledby="road-title">
           <div className="container home-road-layout">
             <div>
-              <h2 id="road-title">First a table.<br /><em>One day, a traveling shop.</em></h2>
+              <h2 id="road-title">First, a gathering.<br /><em>More stories to come.</em></h2>
               <p className="home-body">Founded by Latisha Vincent-Waters, Midnight Magnolia is growing from a love of books, beautiful objects, and the stories we carry.</p>
-              <p className="home-body">Our dream is a Southern Gothic mobile bookshop and curiosity boutique, traveling to markets, literary events, and community spaces. We’re beginning with a small collection and portable gatherings, learning as we grow.</p>
+              <p className="home-body">We’re starting with small creative gatherings and keepsakes you can make or give. Books and curiosities are still part of the shop, and a traveling shop is a longer-term dream.</p>
               <p className="home-philosophy">Create to remember, remember to create.</p>
               <Link href="/about" className="home-story-link">Meet Latisha</Link>
               <p><Link href="/portfolio" className="home-story-link">Explore Latisha’s portfolio</Link></p>
