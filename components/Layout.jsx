@@ -2,7 +2,7 @@ import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { NAV, MORE_NAV, URLS, COLLECTION_SURVEY_URL } from '../lib/constants';
+import { NAV, MORE_NAV, URLS, EVERYDAY_PAGES_INTEREST_URL } from '../lib/constants';
 import { BRAND_ASSETS } from '../lib/brandAssets';
 
 
@@ -67,13 +67,13 @@ export default function Layout({ children, title, description, fullTitle }) {
                 {MORE_NAV.map(item => <NavigationLink key={item.href} item={item} active={router.pathname === item.href} />)}
               </div>
             </details>
-            <a href={COLLECTION_SURVEY_URL} className="nav__cta" target="_blank" rel="noopener noreferrer">Shape the collection</a>
+            <a href={EVERYDAY_PAGES_INTEREST_URL} className="nav__cta">Email for workshop updates</a>
           </div>
           <details className="nav__mobile">
             <summary>Menu</summary>
             <div className="nav__mobile-panel">
               {NAV.map(item => <NavigationLink key={item.href} item={item} active={router.pathname === item.href} />)}
-              <a href={COLLECTION_SURVEY_URL} className="nav__cta" target="_blank" rel="noopener noreferrer">Help Shape Our First Collection</a>
+              <a href={EVERYDAY_PAGES_INTEREST_URL} className="nav__cta">Email for workshop updates</a>
               <p className="nav__group-label">More from Midnight Magnolia</p>
               {MORE_NAV.map(item => <NavigationLink key={item.href} item={item} active={router.pathname === item.href} />)}
             </div>
@@ -106,7 +106,7 @@ export default function Layout({ children, title, description, fullTitle }) {
             <div className="footer__col">
               <h4>Explore Midnight Magnolia</h4>
               {NAV.map(item => <NavigationLink key={item.href} item={item} />)}
-              <a href={COLLECTION_SURVEY_URL} target="_blank" rel="noopener noreferrer">Shape the first collection</a>
+              <a href={EVERYDAY_PAGES_INTEREST_URL}>Email for workshop updates</a>
             </div>
             <div className="footer__col">
               <h4>More to explore</h4>
