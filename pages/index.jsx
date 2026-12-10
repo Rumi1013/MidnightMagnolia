@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Layout from '../components/Layout';
 import { HOME_SPOTLIGHT, HOME_CTA_ART } from '../lib/brandAssets';
-import { COLLECTION_SURVEY_URL, URLS } from '../lib/constants';
+import { EVERYDAY_PAGES_INTEREST_URL, URLS } from '../lib/constants';
 
 const COLLECTIONS = [
   {
@@ -60,7 +60,7 @@ export default function Home() {
               <h2 id="everyday-pages-title">Everyday Pages</h2>
               <p className="home-body">Our first planned gathering is a small, guided journaling workshop. We’ll bring the journals and prompts. You bring a moment, a memory, or just the desire to make something.</p>
               <p className="home-body">Take it at your own pace. You don’t need journaling experience, and sharing what you write is optional.</p>
-              <a href={URLS.email + '?subject=Everyday%20Pages%20interest'} className="btn btn--primary">Email for workshop updates</a>
+              <a href={EVERYDAY_PAGES_INTEREST_URL} className="btn btn--primary">Email for workshop updates</a>
             </div>
             <aside className="gathering-note">
               <h3>What to expect</h3>
@@ -100,9 +100,9 @@ export default function Home() {
           <div className="container home-offer-layout">
             <div>
               <h2 id="first-collection-title">A gift that feels like them.</h2>
-              <p className="home-body">We’re starting with a small, thoughtful collection for readers, curious souls, and people who want to give something personal. Tell us who you’re celebrating, what they love, and what would make their day.</p>
+              <p className="home-body">We’re starting with a small, thoughtful collection for readers, curious souls, and people who want to give something personal. Interested in our first guided journaling workshop? Email us for Everyday Pages updates.</p>
               <p className="home-body">These are the first ideas we’re exploring. Your feedback will help shape the selection, pricing, and gathering formats.</p>
-              <a href={COLLECTION_SURVEY_URL} className="btn btn--primary" target="_blank" rel="noopener noreferrer">Tell us what you’d choose</a>
+              <a href={EVERYDAY_PAGES_INTEREST_URL} className="btn btn--primary">Email for workshop updates</a>
             </div>
             <dl className="home-offer-list">
               <div>
@@ -132,7 +132,7 @@ export default function Home() {
             <aside className="gathering-note">
               <h3>What would you come for?</h3>
               <p>A bookish evening? A gift bar with friends? A quiet creative afternoon?</p>
-              <a href={COLLECTION_SURVEY_URL} target="_blank" rel="noopener noreferrer">Share your gathering interests</a>
+              <a href={EVERYDAY_PAGES_INTEREST_URL}>Email for workshop updates</a>
             </aside>
           </div>
         </section>
@@ -154,8 +154,8 @@ export default function Home() {
         <section className="section home-final-invitation" aria-labelledby="invitation-title">
           <div className="container">
             <h2 id="invitation-title">Help us choose what blooms first.</h2>
-            <p>Your thoughts on books, gifts, keepsakes, and gathering tickets will help shape our first collection.</p>
-            <a href={COLLECTION_SURVEY_URL} className="btn btn--primary" target="_blank" rel="noopener noreferrer">Help Shape Our First Collection</a>
+            <p>Email us if you’d like updates about Everyday Pages, our planned guided journaling workshop. Dates and reservations aren’t open yet.</p>
+            <a href={EVERYDAY_PAGES_INTEREST_URL} className="btn btn--primary">Email for workshop updates</a>
           </div>
         </section>
       </div>
