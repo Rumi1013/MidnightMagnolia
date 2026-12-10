@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Layout from '../components/Layout';
-import { EVERYDAY_PAGES_INTEREST_URL } from '../lib/constants';
+import { EVERYDAY_PAGES_INTEREST_URL, URLS } from '../lib/constants';
 
 export default function Events() {
   return (
@@ -17,7 +17,7 @@ export default function Events() {
           <div className="container home-offer-layout">
             <div>
               <h2 id="event-plans-title">What we’re imagining</h2>
-              <p className="home-body">Help us choose the experiences you would enjoy and what you would expect from a gathering ticket.</p>
+              <p className="home-body">Interested in Everyday Pages, our planned guided journaling workshop? Email us for updates.</p>
               <a href={EVERYDAY_PAGES_INTEREST_URL} className="btn btn--primary">Email for workshop updates</a>
             </div>
             <dl className="home-offer-list">
