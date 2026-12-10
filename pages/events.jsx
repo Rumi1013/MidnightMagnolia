@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Layout from '../components/Layout';
-import { COLLECTION_SURVEY_URL, URLS } from '../lib/constants';
+import { EVERYDAY_PAGES_INTEREST_URL } from '../lib/constants';
 
 export default function Events() {
   return (
@@ -18,7 +18,7 @@ export default function Events() {
             <div>
               <h2 id="event-plans-title">What we’re imagining</h2>
               <p className="home-body">Help us choose the experiences you would enjoy and what you would expect from a gathering ticket.</p>
-              <a href={COLLECTION_SURVEY_URL} className="btn btn--primary" target="_blank" rel="noopener noreferrer">Share your gathering interests</a>
+              <a href={EVERYDAY_PAGES_INTEREST_URL} className="btn btn--primary">Email for workshop updates</a>
             </div>
             <dl className="home-offer-list">
               <div><dt>Literary evenings</dt><dd>Intimate reading circles and bookish conversations with room to linger.</dd></div>
@@ -32,7 +32,7 @@ export default function Events() {
           <div className="container">
             <h2 id="event-dates-title">Dates and tickets coming soon.</h2>
             <p className="home-body">There are no confirmed dates or tickets available here yet. Once a gathering is ready, we’ll share the location, accessibility details, what’s included, and ticket price.</p>
-            <p className="home-body">The survey gathers your interests; it does not reserve a place or take payment.</p>
+            <p className="home-body">Email us for Everyday Pages updates. This does not reserve a place or take payment.</p>
             <div className="hero__actions">
               <a href={URLS.email} className="btn btn--outline">Ask about hosting a gathering</a>
               <Link href="/#collections" className="btn btn--ghost">Explore the collections</Link>
