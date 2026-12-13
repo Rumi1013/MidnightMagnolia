@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Layout from '../../components/Layout';
-import PageIllustration from '../../components/PageIllustration';
+import Link from 'next/link';
+import styles from '../../styles/EditorialShop.module.css';
 import { PAGE_ILLUSTRATIONS, PRODUCT_HERO_ART } from '../../lib/brandAssets';
 import { URLS } from '../../lib/constants';
 import {
@@ -29,7 +30,7 @@ export async function getStaticProps() {
         image,
         imageAlt: hero?.alt || name,
         imagePosition: hero?.objectPosition || 'center',
-        url: getProductPageUrl(p) || URLS.gumroad,
+        url: getProductPageUrl(p),
         ribbon: p.ribbon || null,
         inStock: p.stock?.inStock !== false,
       };
@@ -40,132 +41,121 @@ export async function getStaticProps() {
   };
 }
 
+const collections = [
+  ['The Midnight Library', 'Books, reading accessories, and paper goods for time with a good story.'],
+  ['The Curiosity Cabinet', 'Candles, botanicals, and small discoveries to give or keep.'],
+  ['Roots & Rituals', 'Story-rich objects and keepsakes shaped around memory and tradition.'],
+];
+
+function productDestination(raw) {
+  // Classic Wix product-page links on the Next.js domain have no route here.
+  // Keep supporting a separately configured Wix storefront when it is available.
+  if (!raw) return null;
+  try {
+    const url = new URL(raw, 'https://www.midnight-magnolia.com');
+    const isMainSite = ['midnight-magnolia.com', 'www.midnight-magnolia.com'].includes(url.hostname);
+    if (isMainSite && url.pathname.startsWith('/product-page/')) return null;
+    return ['https:', 'http:'].includes(url.protocol) ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function inquiryLink(name) {
+  return `${URLS.email}?subject=${encodeURIComponent(`Midnight Magnolia shop inquiry: ${name}`)}`;
+}
+
 export default function Shop({ products }) {
+  const hero = PAGE_ILLUSTRATIONS.shop;
   return (
     <Layout
-      title="The Shop"
-      description="Digital and physical products from Midnight Magnolia — journals, planners, shadow work tools, and apparel for quiet builders."
+      title="Books & Curiosities"
+      description="Browse Midnight Magnolia’s journals, workbooks, and everyday goods. Explore the Books & Curiosities collections in development."
     >
-      <div className="container">
-        <div className="page-hero">
-          <p className="page-hero__eyebrow">The Shop</p>
-          <h1>Tools for quiet builders.</h1>
-          <div className="divider" />
-          <p className="hero__subtitle">
-            Healing-centered journals, shadow work tools, and apparel rooted in Lowcountry care.
-            Checkout happens on the Wix storefront — secure and instant.
-          </p>
-        </div>
-
-        <PageIllustration illustration={PAGE_ILLUSTRATIONS.shop} />
-
-        <section className="section">
-          {products.length === 0 ? (
-            <div className="card" style={{ textAlign: 'center', padding: 'var(--space-2xl)' }}>
-              <h3>The shop is being restocked.</h3>
-              <p className="muted" style={{ marginTop: 'var(--space-md)' }}>
-                Check back soon — products are syncing from the Wix store.
-              </p>
-              <a
-                href={URLS.gumroad}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn--outline"
-                style={{ marginTop: 'var(--space-md)' }}
-              >
-                Visit Gumroad
-              </a>
+      <div className={styles.shop}>
+        <section className={styles.hero} aria-labelledby="shop-title">
+          <div className={`${styles.wrap} ${styles.heroGrid}`}>
+            <div>
+              <p className={styles.kicker}>The Midnight Magnolia Shop</p>
+              <h1 id="shop-title">Books &amp; <em>Curiosities</em></h1>
+              <div className={styles.rule} aria-hidden="true"><span>☾</span></div>
+              <p className={styles.lead}>Journals for the stories you carry, useful things for your everyday rituals, and thoughtful finds for the people you love.</p>
+              <div className={styles.actions}>
+                <a href="#shop-catalog" className={styles.button}>Browse the catalog</a>
+                <a href="#shop-collections" className={`${styles.button} ${styles.outline}`}>Explore the collections</a>
+              </div>
             </div>
-          ) : (
-            <div className="grid-3">
-              {products.map((p) => (
-                <article
-                  className="card"
-                  key={p.id}
-                  style={{ display: 'flex', flexDirection: 'column' }}
-                >
-                  {p.image && (
-                    <div
-                      style={{
-                        width: '100%',
-                        aspectRatio: '4 / 3',
-                        background: 'var(--color-ink)',
-                        borderRadius: 'var(--radius)',
-                        marginBottom: 'var(--space-md)',
-                        overflow: 'hidden',
-                        position: 'relative',
-                      }}
-                    >
-                      <Image
-                        src={p.image}
-                        alt={p.imageAlt || p.name}
-                        fill
-                        sizes="(max-width: 700px) 100vw, 33vw"
-                        style={{ objectFit: 'cover', objectPosition: p.imagePosition || 'center' }}
-                      />
-                    </div>
-                  )}
-
-                  {p.ribbon && (
-                    <span
-                      className="tag"
-                      style={{ marginBottom: 'var(--space-sm)', display: 'inline-block', alignSelf: 'flex-start' }}
-                    >
-                      {p.ribbon}
-                    </span>
-                  )}
-
-                  <h3 style={{ fontSize: '1.2rem' }}>{p.name}</h3>
-
-                  {p.description && (
-                    <p
-                      className="muted"
-                      style={{ fontSize: '0.875rem', flex: 1, whiteSpace: 'pre-line' }}
-                    >
-                      {p.description}
-                    </p>
-                  )}
-
-                  <div className="flex-between" style={{ marginTop: 'var(--space-lg)' }}>
-                    {p.price && (
-                      <span
-                        style={{
-                          fontFamily: 'var(--font-display)',
-                          fontSize: '1.5rem',
-                          color: 'var(--color-amber)',
-                        }}
-                      >
-                        {p.price}
-                      </span>
-                    )}
-                    <a
-                      href={p.url}
-                      className="btn btn--primary"
-                      style={{ padding: '0.5rem 1.2rem' }}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {p.inStock ? 'Get It Now' : 'View'}
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
+            <figure className={styles.art}>
+              <div className={styles.artFrame}>
+                <Image src={hero.src} alt={hero.alt} fill priority sizes="(max-width: 730px) 90vw, 420px" style={{objectPosition: hero.objectPosition}} />
+              </div>
+              <figcaption>From the Midnight Magnolia illustration archive</figcaption>
+            </figure>
+          </div>
         </section>
 
-        <div
-          className="section"
-          style={{
-            paddingTop: 0,
-            paddingBottom: 'var(--space-2xl)',
-            fontSize: '0.8rem',
-            color: 'var(--color-muted)',
-          }}
-        >
-          Checkout is hosted on the Wix storefront. Digital products deliver instantly via email.
-          Questions? <a href={URLS.email}>bgconscious@gmail.com</a>
-        </div>
+        <section id="shop-catalog" className={styles.section} aria-labelledby="catalog-title">
+          <div className={styles.wrap}>
+            <p className={styles.kicker}>Browse</p>
+            <h2 id="catalog-title">From the current catalog</h2>
+            <p className={styles.lead}>Explore guided journals, creative workbooks, and practical everyday goods.</p>
+            {products.some(p => !productDestination(p.url)) && <p className={styles.note}>Some items are inquiry-only right now. Use the item’s inquiry button to ask about availability before ordering.</p>}
+            {products.length === 0 ? (
+              <div className={styles.empty}>
+                <h3>The catalog isn’t available right now.</h3>
+                <p>Ask about a product or keepsake and tell us what you’re looking for.</p>
+                <a className={styles.button} href={inquiryLink('Catalog')}>Ask about the shop</a>
+              </div>
+            ) : (
+              <div className={styles.grid}>
+                {products.map((p) => {
+                  const url = productDestination(p.url);
+                  return (
+                    <article className={styles.product} key={p.id}>
+                      {p.image && (
+                        <div className={styles.productImage}>
+                          <Image src={p.image} alt={p.imageAlt || p.name} fill
+                            sizes="(max-width: 530px) 96vw, (max-width: 850px) 47vw, 364px"
+                            style={{objectPosition: p.imagePosition}} />
+                        </div>
+                      )}
+                      <div className={styles.productBody}>
+                        {p.ribbon && <p className={styles.kicker}>{p.ribbon}</p>}
+                        <h3>{p.name}</h3>
+                        {p.description && <p>{p.description}</p>}
+                        <div className={styles.productFoot}>
+                          {p.price && <span className={styles.price} aria-label={`Catalog price ${p.price}`}>{p.price}</span>}
+                          {url ? <a href={url} className={styles.button} target="_blank" rel="noopener noreferrer" aria-label={`View ${p.name}`}>View product</a> :
+                            <a href={inquiryLink(p.name)} className={styles.button} aria-label={`Ask about ${p.name}`}>Ask about this item</a>}
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section id="shop-collections" className={`${styles.section} ${styles.collections}`} aria-labelledby="collections-title">
+          <div className={styles.wrap}>
+            <p className={styles.kicker}>☾ &nbsp; In development</p>
+            <h2 id="collections-title">What we’re gathering next</h2>
+            <p className={styles.lead}>The collections below are taking shape. They aren’t available to order yet.</p>
+            <div className={styles.grid}>
+              {collections.map(([name, copy]) => <article className={styles.collection} key={name}><h3>{name}</h3><p>{copy}</p></article>)}
+            </div>
+          </div>
+        </section>
+
+        <section className={`${styles.section} ${styles.bottom}`} aria-labelledby="gathering-title">
+          <div className={styles.wrap}>
+            <p className={styles.kicker}>Make a keepsake together</p>
+            <h2 id="gathering-title">Looking for a group experience?</h2>
+            <p>Explore guided journaling, recipe storytelling, stitching, and bookmaking for your group.</p>
+            <Link href="/events#workshops" className={styles.button}>Explore workshops</Link>
+          </div>
+        </section>
       </div>
     </Layout>
   );
