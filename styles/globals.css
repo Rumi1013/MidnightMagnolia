@@ -765,3 +765,17 @@ a.card-link:hover {
   .books-home .hero__actions .btn { max-width: 100%; padding-left: 1.2rem; padding-right: 1.2rem; }
   .footer__grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* Keep the archival magnolia artwork while bringing the workshop menu into view sooner. */
+.books-home .home-workshop-hero {
+  min-height: clamp(24rem, 58vh, 35rem);
+  background-image:
+    linear-gradient(100deg, rgba(30, 27, 46, 0.98), rgba(45, 30, 47, 0.76) 58%, rgba(30, 27, 46, 0.3)),
+    url('/brand/hero-magnolia-priestess.jpg');
+}
+.books-home .home-workshop-hero .hero__title { max-width: 18ch; }
+.books-home .home-workshop-hero .hero__subtitle { margin-bottom: 1.55rem; }
+@media (max-width: 600px) {
+  .books-home .home-workshop-hero .hero__actions > a { width: 100%; text-align: center; }
+}

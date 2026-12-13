@@ -2,7 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Layout from '../components/Layout';
 import { HOME_SPOTLIGHT, HOME_CTA_ART } from '../lib/brandAssets';
-import { EVERYDAY_PAGES_INTEREST_URL, URLS } from '../lib/constants';
+import WorkshopMenu from '../components/WorkshopMenu';
+import { WORKSHOP_INQUIRY_URL } from '../lib/workshops';
 
 const COLLECTIONS = [
   {
@@ -35,40 +36,25 @@ export default function Home() {
   return (
     <Layout
       fullTitle="Midnight Magnolia – Creative Experiences & Keepsakes"
-      description="A Lowcountry creative studio for guided journaling, small gatherings, personalized keepsakes, and thoughtfully curated gifts. Meet Everyday Pages, our first planned workshop."
+      description="Guided creative workshops and keepsakes for Lowcountry groups. Explore four workshop formats and inquire about the first planned pilot, Everyday Pages."
     >
       <div className="books-home">
-        <section className="hero" aria-labelledby="home-title">
+        <section className="hero home-workshop-hero" aria-labelledby="home-title">
           <div className="container">
-            <h1 id="home-title" className="hero__title">
-              Midnight Magnolia <em>– Creative Experiences &amp; Keepsakes</em>
-            </h1>
+            <p className="hero__eyebrow">Midnight Magnolia · Creative Experiences &amp; Keepsakes</p>
+            <h1 id="home-title" className="hero__title">Make something <em>worth keeping.</em></h1>
             <p className="hero__subtitle">
-              Small creative gatherings, personalized keepsakes, and thoughtfully curated gifts from South Carolina’s Lowcountry. Make something with your hands and take home a story worth keeping.
+              Guided creative workshops for Lowcountry teams, organizations, and community groups. Take home a journal, a recipe story, or another keepsake you made yourself.
             </p>
             <div className="hero__actions">
-              <a href="#everyday-pages" className="btn btn--primary">Meet Everyday Pages</a>
-              <Link href="/shop" className="btn btn--outline">Explore the Shop</Link>
+              <a href="#workshops" className="btn btn--primary">Explore the four workshops</a>
+              <a href={WORKSHOP_INQUIRY_URL} className="btn btn--outline">Inquire for your group</a>
             </div>
-            <p className="home-launch-note">Our first guided journaling workshop is in development. Dates and reservations aren’t open yet.</p>
+            <p className="home-launch-note">Everyday Pages is our first planned pilot. Public dates aren’t open yet.</p>
           </div>
         </section>
 
-        <section id="everyday-pages" className="section section--dusk" aria-labelledby="everyday-pages-title">
-          <div className="container home-offer-layout">
-            <div>
-              <h2 id="everyday-pages-title">Everyday Pages</h2>
-              <p className="home-body">Our first planned gathering is a small, guided journaling workshop. We’ll bring the journals and prompts. You bring a moment, a memory, or just the desire to make something.</p>
-              <p className="home-body">Take it at your own pace. You don’t need journaling experience, and sharing what you write is optional.</p>
-              <a href={EVERYDAY_PAGES_INTEREST_URL} className="btn btn--primary">Email for workshop updates</a>
-            </div>
-            <aside className="gathering-note">
-              <h3>What to expect</h3>
-              <p>Time to write, simple materials to make the journal your own, and a keepsake to take home. We’ll share the date, location, and ticket details once they’re confirmed.</p>
-              <Link href="/events">Explore Events &amp; Gatherings</Link>
-            </aside>
-          </div>
-        </section>
+        <WorkshopMenu />
 
         <section id="collections" className="section section--linen" aria-labelledby="collections-title">
           <div className="container">
@@ -100,9 +86,9 @@ export default function Home() {
           <div className="container home-offer-layout">
             <div>
               <h2 id="first-collection-title">A gift that feels like them.</h2>
-              <p className="home-body">We’re starting with a small, thoughtful collection for readers, curious souls, and people who want to give something personal. Interested in our first guided journaling workshop? Email us for Everyday Pages updates.</p>
-              <p className="home-body">These are the first ideas we’re exploring. Your feedback will help shape the selection, pricing, and gathering formats.</p>
-              <a href={EVERYDAY_PAGES_INTEREST_URL} className="btn btn--primary">Email for workshop updates</a>
+              <p className="home-body">Our shop is for readers, curious souls, and people who want to give something personal.</p>
+              <p className="home-body">These are the first ideas we’re exploring. You’ll find books and curiosities alongside keepsakes made with a story in mind.</p>
+              <Link href="/shop" className="btn btn--primary">Explore the shop</Link>
             </div>
             <dl className="home-offer-list">
               <div>
@@ -125,14 +111,14 @@ export default function Home() {
           <div className="container home-gathering-layout">
             <div>
               <h2 id="gatherings-title">Good stories. Small gatherings.</h2>
-              <p className="home-body">Imagine a candlelit reading circle, a table of books and beautiful finds, or an afternoon making a keepsake with friends. Magnolia Gatherings brings the collection into shared spaces.</p>
-              <p className="home-body">We’re exploring literary evenings, creative workshops, private gifting appointments, and portable pop-ups. Dates, locations, and ticket details will be announced when confirmed.</p>
+              <p className="home-body">Magnolia Gatherings makes room for a quiet page, a recipe with a story, a piece of handwork, or a scrapbook made together.</p>
+              <p className="home-body">We’re starting with hosted workshops. A traveling shop is a longer-term goal.</p>
               <Link href="/events" className="btn btn--outline">Visit Events &amp; Gatherings</Link>
             </div>
             <aside className="gathering-note">
-              <h3>What would you come for?</h3>
-              <p>A bookish evening? A gift bar with friends? A quiet creative afternoon?</p>
-              <a href={EVERYDAY_PAGES_INTEREST_URL}>Email for workshop updates</a>
+              <h3>Planning for a group?</h3>
+              <p>Tell us who’s coming and what you’d like to make together.</p>
+              <a href={WORKSHOP_INQUIRY_URL}>Send a workshop inquiry</a>
             </aside>
           </div>
         </section>
@@ -153,9 +139,9 @@ export default function Home() {
 
         <section className="section home-final-invitation" aria-labelledby="invitation-title">
           <div className="container">
-            <h2 id="invitation-title">Help us choose what blooms first.</h2>
-            <p>Email us if you’d like updates about Everyday Pages, our planned guided journaling workshop. Dates and reservations aren’t open yet.</p>
-            <a href={EVERYDAY_PAGES_INTEREST_URL} className="btn btn--primary">Email for workshop updates</a>
+            <h2 id="invitation-title">What could your group make together?</h2>
+            <p>Tell us about the people you’re bringing together. We can help you find a workshop that fits.</p>
+            <a href={WORKSHOP_INQUIRY_URL} className="btn btn--primary">Send a workshop inquiry</a>
           </div>
         </section>
       </div>
