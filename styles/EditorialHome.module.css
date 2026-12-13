@@ -81,3 +81,9 @@
   .menuFoot { align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 460px) { .workshopGrid, .two { grid-template-columns: 1fr; } }
+
+/* Keep editorial CTAs legible despite the site's general link rules. */
+.home .button { color: #261928 !important; text-decoration: none !important; }
+.home .outline { color: #fff4df !important; }
+.home .button:hover { color: #261928 !important; }
+.home .textLinks a { color: #6e4428 !important; }
