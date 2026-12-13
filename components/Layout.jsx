@@ -2,7 +2,8 @@ import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { NAV, MORE_NAV, URLS, EVERYDAY_PAGES_INTEREST_URL } from '../lib/constants';
+import { NAV, MORE_NAV, URLS } from '../lib/constants';
+import { WORKSHOP_INQUIRY_URL } from '../lib/workshops';
 import { BRAND_ASSETS } from '../lib/brandAssets';
 
 
@@ -67,13 +68,13 @@ export default function Layout({ children, title, description, fullTitle }) {
                 {MORE_NAV.map(item => <NavigationLink key={item.href} item={item} active={router.pathname === item.href} />)}
               </div>
             </details>
-            <a href={EVERYDAY_PAGES_INTEREST_URL} className="nav__cta">Email for workshop updates</a>
+            <a href={WORKSHOP_INQUIRY_URL} className="nav__cta">Workshop inquiry</a>
           </div>
           <details className="nav__mobile">
             <summary>Menu</summary>
             <div className="nav__mobile-panel">
               {NAV.map(item => <NavigationLink key={item.href} item={item} active={router.pathname === item.href} />)}
-              <a href={EVERYDAY_PAGES_INTEREST_URL} className="nav__cta">Email for workshop updates</a>
+              <a href={WORKSHOP_INQUIRY_URL} className="nav__cta">Workshop inquiry</a>
               <p className="nav__group-label">More from Midnight Magnolia</p>
               {MORE_NAV.map(item => <NavigationLink key={item.href} item={item} active={router.pathname === item.href} />)}
             </div>
@@ -106,7 +107,7 @@ export default function Layout({ children, title, description, fullTitle }) {
             <div className="footer__col">
               <h4>Explore Midnight Magnolia</h4>
               {NAV.map(item => <NavigationLink key={item.href} item={item} />)}
-              <a href={EVERYDAY_PAGES_INTEREST_URL}>Email for workshop updates</a>
+              <a href={WORKSHOP_INQUIRY_URL}>Workshop inquiry</a>
             </div>
             <div className="footer__col">
               <h4>More to explore</h4>
