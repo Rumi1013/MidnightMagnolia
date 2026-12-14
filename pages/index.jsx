@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Layout from '../components/Layout';
-import { WORKSHOPS, WORKSHOP_INQUIRY_URL } from '../lib/workshops';
+import { PUBLIC_WORKSHOP_PRICE_NOTE, WORKSHOPS, WORKSHOP_INQUIRY_URL } from '../lib/workshops';
 import { BRAND_ASSETS } from '../lib/brandAssets';
 import s from '../styles/EditorialHome.module.css';
 
@@ -93,20 +93,21 @@ export default function Home() {
               <Rule />
             </div>
             <div className={`${s.grid} ${s.workshopGrid}`}>
-              {WORKSHOPS.map(({ id, name, format, description, pilot }) => (
+              {WORKSHOPS.map(({ id, name, format, description, pilot, proposedPublicPrice, publicPriceNote }) => (
                 <article key={id} id={id} className={s.workshop}>
                   <Picture name={id} alt="" />
                   <div className={s.cardBody}>
                     <p className={s.kicker}>{format}</p>
                     <h3>{name}</h3>
                     <p>{description}</p>
+                    <p><strong>Proposed ${proposedPublicPrice} per person</strong> · materials included{publicPriceNote && <><br />{publicPriceNote}</>}</p>
                     {pilot && <p className={s.badge}>First planned pilot</p>}
                   </div>
                 </article>
               ))}
             </div>
             <div className={s.menuFoot}>
-              <p>Everyday Pages is our first planned pilot. The other three formats are in development. Public dates aren’t open yet.</p>
+              <p>Everyday Pages is our first planned pilot. The other three formats are in development. Public dates aren’t open yet. {PUBLIC_WORKSHOP_PRICE_NOTE} Inquiries only; no booking or payment.</p>
               <a className={s.button} href={WORKSHOP_INQUIRY_URL}>Send a workshop inquiry</a>
             </div>
           </div>
