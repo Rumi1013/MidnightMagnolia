@@ -32,7 +32,7 @@ export default function MembershipPage() {
   return (
     <Layout
       title="Membership"
-      description="Buy Me a Coffee for Magnolia Circle membership and tips. Digital products live on Gumroad. Stan is deferred for cost. Patreon remains optional when the account is active."
+      description="Buy Me a Coffee for Magnolia Circle membership and tips. Digital products live on Gumroad."
     >
       <div className="container">
         <div className="page-hero">
@@ -90,15 +90,12 @@ export default function MembershipPage() {
           </div>
         </section>
 
-        <section className="section section--dusk" style={{ borderRadius: 'var(--radius-lg)', padding: 'var(--space-xl)', marginBottom: 'var(--space-2xl)' }}>
-          <h3>Patreon (optional)</h3>
-          <p className="muted" style={{ maxWidth: '56ch', marginTop: 'var(--space-sm)' }}>
-            When the Patreon account is accessible again, you can mirror tier names there. This site treats Buy Me a Coffee as the primary membership and support surface.
-          </p>
+        {URLS.patreon && <section className="section section--dusk" style={{ borderRadius: 'var(--radius-lg)', padding: 'var(--space-xl)', marginBottom: 'var(--space-2xl)' }}>
+          <h3>Patreon</h3>
           <a href={URLS.patreon} className="btn btn--ghost" style={{ marginTop: 'var(--space-md)' }} target="_blank" rel="noopener noreferrer">
-            Patreon (if active)
+            Visit Patreon
           </a>
-        </section>
+        </section>}
       </div>
     </Layout>
   );
