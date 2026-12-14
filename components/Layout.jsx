@@ -101,7 +101,7 @@ export default function Layout({ children, title, description, fullTitle }) {
                 <a href={URLS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 <a href={URLS.github} target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href={URLS.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
-                <a href={URLS.amazon} target="_blank" rel="noopener noreferrer">Amazon</a>
+                <Link href="/resources">Resource picks</Link>
               </div>
             </div>
             <div className="footer__col">
@@ -121,7 +121,7 @@ export default function Layout({ children, title, description, fullTitle }) {
               <Link href="/services">Book a Session</Link>
               <Link href="/blog">Blog</Link>
               <a href={URLS.email}>Email Latisha</a>
-              <a href={URLS.patreon} target="_blank" rel="noopener noreferrer" className="muted" style={{ fontSize: '0.9rem', opacity: 0.85 }}>Patreon (if active)</a>
+              {URLS.patreon && <a href={URLS.patreon} target="_blank" rel="noopener noreferrer">Patreon</a>}
             </div>
           </div>
           <div className="footer__bottom">

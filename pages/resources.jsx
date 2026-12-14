@@ -85,12 +85,12 @@ export default function Resources() {
         </section>
 
         <section className="section section--dark" style={{ borderRadius: 'var(--radius-lg)', padding: 'var(--space-xl)', marginBottom: 'var(--space-2xl)' }}>
-          <h2>Amazon Storefront</h2>
+          <h2>Recovery planner</h2>
           <div className="divider" />
           <p className="muted" style={{ marginBottom: 'var(--space-lg)' }}>
-            Books I actually read. Tools I actually use. Journals, tech, and workspace essentials.
+            A guided planner for setting goals and reflecting on progress.
           </p>
-          <a href={URLS.amazon} className="btn btn--primary" target="_blank" rel="noopener noreferrer sponsored">Browse the Storefront</a>
+          <a href={URLS.amazon} className="btn btn--primary" target="_blank" rel="noopener noreferrer sponsored">View the planner on Amazon</a>
         </section>
 
         <p className="muted" style={{ fontSize: '0.8rem', paddingBottom: 'var(--space-2xl)' }}>

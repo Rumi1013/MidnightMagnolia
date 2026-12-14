@@ -41,6 +41,21 @@ export default function Portfolio() {
           <div className="container">
             <h2 id="work-title">Selected work</h2>
             <div className="divider" />
+            <div id="website-samples" className={styles.samples}>
+              <h3>Website samples</h3>
+              <div className={styles.cards}>
+                <article className={styles.card}>
+                  <h4>Black Liberation Fund</h4>
+                  <p>A nonprofit website that brings the organization’s mission, programs, and ways to get involved into one public resource.</p>
+                  <a href="https://legacytoliberation.wixsite.com/mysite-1">View the Black Liberation Fund website</a>
+                </article>
+                <article className={styles.card}>
+                  <h4>Justice Weekend</h4>
+                  <p>A website for the 2023 social justice conference. The original event site shows how the agenda, workshops, vendor information, and sponsorship materials were organized for visitors.</p>
+                  <a href="https://bgconscious.wixsite.com/justiceweekend">View the Justice Weekend website</a>
+                </article>
+              </div>
+            </div>
             <div className={styles.cards}>
               <article className={styles.card}>
                 <h3>Statewide referral documentation</h3>
@@ -98,7 +113,7 @@ export default function Portfolio() {
                   <p>Set the task dates, scan the timeline for work that overlaps, then update the schedule as priorities change. The workbook contains 655 formulas. My review found no errors in the saved cell values.</p>
                 </details>
               </article>
-              <article className={styles.card}>
+              <article className={styles.card} id="illustrated-journal">
                 <h3>The Shadow Work Starter Kit</h3>
                 <p>I wrote a 30-day guided journal for Midnight Magnolia. The publication pairs original illustrations with three sections that move from noticing patterns to reflecting on what to carry forward.</p>
                 <details>
@@ -132,7 +147,7 @@ export default function Portfolio() {
             <h2 id="genealogy-title">Genealogy &amp; family archives</h2>
             <p>I’m interested in how family stories, records, and photographs help us understand where we come from. I trace people and places across documents, record where each detail comes from, and look for questions that family interviews can help answer.</p>
             <p>When I organize photographs, captions and dates help someone else understand what they’re looking at. That same attention to context carries into my work with organizational records.</p>
-            <Link className="btn btn--outline" href="/gallery">Explore Midnight Magnolia artwork</Link>
+            <a className="btn btn--outline" href="#illustrated-journal">See my illustrated journal project</a>
           </div>
         </section>
 
