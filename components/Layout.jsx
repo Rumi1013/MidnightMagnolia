@@ -2,7 +2,8 @@ import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { NAV, MORE_NAV, URLS, COLLECTION_SURVEY_URL } from '../lib/constants';
+import { NAV, MORE_NAV, URLS } from '../lib/constants';
+import { WORKSHOP_INQUIRY_URL } from '../lib/workshops';
 import { BRAND_ASSETS } from '../lib/brandAssets';
 
 
@@ -17,10 +18,10 @@ function NavigationLink({ item, active = false }) {
   return <Link href={item.href} className={active ? 'active' : undefined} aria-current={active ? 'page' : undefined} onClick={closeMenu}>{item.label}</Link>;
 }
 
-export default function Layout({ children, title, description }) {
+export default function Layout({ children, title, description, fullTitle }) {
   const router = useRouter();
-  const pageTitle = title ? `${title} · Midnight Magnolia` : 'Midnight Magnolia · A Southern Gothic Digital Sanctuary';
-  const pageDesc  = description || 'A Southern Gothic sanctuary for healing, creation, and quiet growth. Digital offerings, gentle strategy, and tools for neurodivergent creators.';
+  const pageTitle = fullTitle || (title ? `${title} · Midnight Magnolia` : 'Midnight Magnolia – Creative Experiences & Keepsakes');
+  const pageDesc  = description || 'Creative gatherings, personalized keepsakes, and thoughtfully curated gifts in South Carolina’s Lowcountry.';
   const siteBase = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '');
   const pathOnly = router.asPath.split('?')[0];
   const canonicalHref = siteBase ? `${siteBase}${pathOnly === '/' ? '' : pathOnly}` : null;
@@ -67,13 +68,13 @@ export default function Layout({ children, title, description }) {
                 {MORE_NAV.map(item => <NavigationLink key={item.href} item={item} active={router.pathname === item.href} />)}
               </div>
             </details>
-            <a href={COLLECTION_SURVEY_URL} className="nav__cta" target="_blank" rel="noopener noreferrer">Shape the collection</a>
+            <a href={WORKSHOP_INQUIRY_URL} className="nav__cta">Workshop inquiry</a>
           </div>
           <details className="nav__mobile">
             <summary>Menu</summary>
             <div className="nav__mobile-panel">
               {NAV.map(item => <NavigationLink key={item.href} item={item} active={router.pathname === item.href} />)}
-              <a href={COLLECTION_SURVEY_URL} className="nav__cta" target="_blank" rel="noopener noreferrer">Help Shape Our First Collection</a>
+              <a href={WORKSHOP_INQUIRY_URL} className="nav__cta">Workshop inquiry</a>
               <p className="nav__group-label">More from Midnight Magnolia</p>
               {MORE_NAV.map(item => <NavigationLink key={item.href} item={item} active={router.pathname === item.href} />)}
             </div>
@@ -95,18 +96,18 @@ export default function Layout({ children, title, description }) {
                   Midnight <span style={{ color: 'var(--color-amber)' }}>Magnolia</span>
                 </span>
               </h3>
-              <p>A Southern Gothic-inspired bookshop and curiosity boutique. Books, thoughtful gifts, keepsakes, and intimate gatherings.</p>
+              <p>Creative gatherings, personalized keepsakes, and thoughtfully curated gifts in South Carolina’s Lowcountry.</p>
               <div style={{ display: 'flex', gap: '1rem', marginTop: '1.25rem', flexWrap: 'wrap' }}>
                 <a href={URLS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 <a href={URLS.github} target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href={URLS.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
-                <a href={URLS.amazon} target="_blank" rel="noopener noreferrer">Amazon</a>
+                <Link href="/resources">Resource picks</Link>
               </div>
             </div>
             <div className="footer__col">
-              <h4>Books &amp; Curiosities</h4>
+              <h4>Explore Midnight Magnolia</h4>
               {NAV.map(item => <NavigationLink key={item.href} item={item} />)}
-              <a href={COLLECTION_SURVEY_URL} target="_blank" rel="noopener noreferrer">Shape the first collection</a>
+              <a href={WORKSHOP_INQUIRY_URL}>Workshop inquiry</a>
             </div>
             <div className="footer__col">
               <h4>More to explore</h4>
@@ -120,7 +121,7 @@ export default function Layout({ children, title, description }) {
               <Link href="/services">Book a Session</Link>
               <Link href="/blog">Blog</Link>
               <a href={URLS.email}>Email Latisha</a>
-              <a href={URLS.patreon} target="_blank" rel="noopener noreferrer" className="muted" style={{ fontSize: '0.9rem', opacity: 0.85 }}>Patreon (if active)</a>
+              {URLS.patreon && <a href={URLS.patreon} target="_blank" rel="noopener noreferrer">Patreon</a>}
             </div>
           </div>
           <div className="footer__bottom">

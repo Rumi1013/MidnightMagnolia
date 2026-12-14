@@ -68,7 +68,7 @@ export default function Sanctuary({ previewServices = [] }) {
 
         {/* Free Resources (3 cards) */}
         <section className="section">
-          <h2>Free resources.</h2>
+          <h2>Resources to get started</h2>
           <div className="divider" />
           <p className="muted" style={{ maxWidth: '56ch', marginBottom: 'var(--space-lg)' }}>
             Pick one entry point. No pressure to do everything at once.
@@ -76,10 +76,10 @@ export default function Sanctuary({ previewServices = [] }) {
           <div className="grid-3">
             {[
               {
-                title: 'Gentle Beginning',
-                desc: 'Start with grounding prompts and low-spoon structure.',
+                title: 'Digital resources',
+                desc: 'Visit the Midnight Magnolia collection on Gumroad.',
                 href: URLS.gumroad,
-                cta: 'Get the free starter',
+                cta: 'Browse on Gumroad',
               },
               {
                 title: 'Dusk Letters',
@@ -126,9 +126,9 @@ export default function Sanctuary({ previewServices = [] }) {
             <a href={URLS.bmac} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">
               Tip on Buy Me a Coffee
             </a>
-            <a href={URLS.patreon} className="muted" style={{ fontSize: '0.82rem' }} target="_blank" rel="noopener noreferrer">
-              Patreon (if active)
-            </a>
+            {URLS.patreon && <a href={URLS.patreon} className="muted" style={{ fontSize: '0.82rem' }} target="_blank" rel="noopener noreferrer">
+              Patreon
+            </a>}
           </div>
         </section>
 
