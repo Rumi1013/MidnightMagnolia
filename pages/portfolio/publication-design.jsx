@@ -95,7 +95,6 @@ export default function PublicationDesignCaseStudy({ samples = [] }) {
           </ul>
           <p className="muted" style={{ marginTop: 'var(--space-lg)', maxWidth: '62ch' }}>
             School handbook and brochure interiors stay off this page until a student-privacy sweep.
-            Original Midnight Magnolia artwork lives in the gallery.
           </p>
         </section>
 
@@ -107,7 +106,7 @@ export default function PublicationDesignCaseStudy({ samples = [] }) {
           </p>
           <div style={{ display: 'flex', gap: 'var(--space-md)', flexWrap: 'wrap', marginTop: 'var(--space-xl)' }}>
             <Link href="/portfolio" className="btn btn--outline">Back to Portfolio</Link>
-            <Link href="/gallery" className="btn btn--ghost">Open the gallery</Link>
+            <Link href="/portfolio#illustrated-journal" className="btn btn--ghost">See the illustrated journal project</Link>
             <a href={URLS.linkedin} className="btn btn--ghost" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </section>
